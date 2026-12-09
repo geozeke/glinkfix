@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -10,6 +11,7 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
+from scripts import bump_version
 from scripts.changelog_tools import Section
 from scripts.changelog_tools import archive_changelog
 from scripts.changelog_tools import extract_release_notes
@@ -20,6 +22,54 @@ from scripts.changelog_tools import validate_commit_title
 from scripts.validate_release import write_github_outputs
 
 PREAMBLE = "# Changelog\n\nRelease history."
+
+
+@pytest.mark.parametrize("tagged", (False, True))
+def test_release_commit_validation_uses_unreleased_history(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, tagged: bool
+) -> None:
+    """Validate unreleased commits, including all history when no tag exists."""
+
+    def git(*args: str) -> None:
+        subprocess.run(("git", *args), cwd=tmp_path, check=True, capture_output=True)
+
+    git("init")
+    git(
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=test@example.com",
+        "commit",
+        "--allow-empty",
+        "-m",
+        "legacy title" if tagged else "feat: initial",
+    )
+    if tagged:
+        git("tag", "v1.0.0")
+    git(
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=test@example.com",
+        "commit",
+        "--allow-empty",
+        "-m",
+        "fix: update",
+    )
+    monkeypatch.setattr(bump_version, "PROJECT_ROOT", tmp_path)
+    bump_version.validate_release_commits(["v1.0.0"] if tagged else [])
+    git(
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=test@example.com",
+        "commit",
+        "--allow-empty",
+        "-m",
+        "invalid title",
+    )
+    with pytest.raises(ValueError, match="Invalid release commit title"):
+        bump_version.validate_release_commits(["v1.0.0"] if tagged else [])
 
 
 def release(version: str, note: str = "Changed") -> str:
