@@ -20,8 +20,6 @@ from .changelog_tools import validate_commit_title
 from .changelog_tools import validate_project_version
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-# This is the final legacy commit. New release commits are validated after it.
-CONVENTIONAL_BASELINE = "5c7c9bb180b2b56c45c7ff90eba6ce51d70d7f2c"
 VERSION_FILES = (Path("pyproject.toml"), Path("uv.lock"), Path("CHANGELOG.md"))
 
 
@@ -39,12 +37,25 @@ def require_clean_tree() -> None:
         raise ValueError("Working tree must be clean before preparing a release")
 
 
-def validate_release_commits() -> None:
-    """Require Conventional subjects for non-merge commits after migration."""
+def validate_release_commits(tags: list[str]) -> None:
+    """Require Conventional subjects for unreleased non-merge commits."""
+    revision = "HEAD"
+    if tags:
+        latest = run(
+            "git",
+            "describe",
+            "--tags",
+            "--match",
+            "v*",
+            "--abbrev=0",
+            "HEAD",
+            capture=True,
+        ).strip()
+        revision = f"{latest}..HEAD"
     subjects = run(
         "git",
         "log",
-        f"{CONVENTIONAL_BASELINE}..HEAD",
+        revision,
         "--no-merges",
         "--format=%s",
         capture=True,
@@ -130,7 +141,7 @@ def bump(version_text: str) -> None:
         "v*",
         capture=True,
     ).splitlines()
-    validate_release_commits()
+    validate_release_commits(tags)
     same_unreleased_version = (
         current.text == target.text and f"v{target.text}" not in tags
     )
