@@ -4,6 +4,21 @@ All notable changes to glinkfix are documented here. The format is based
 on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project uses canonical release versions.
 
+## [2.2.8] - 2026-12-09
+
+[Compare with 2.2.7](https://github.com/geozeke/glinkfix/compare/v2.2.7...v2.2.8)
+
+### Deployment & Operations
+
+- Fix version bump script ([9d05ad9](https://github.com/geozeke/glinkfix/commit/9d05ad9e85159459dd132024a1f63234a4c4bc21))
+
+### Dependencies
+
+- *(deps-dev)* Bump ruff (#135) ([42d606f](https://github.com/geozeke/glinkfix/commit/42d606f1fb0595045e0a1c56a71f9cb377b2a8d0))
+- *(deps-dev)* Bump the python-dependencies group with 2 updates (#137) ([544ebe8](https://github.com/geozeke/glinkfix/commit/544ebe815361471bf0b1ede2fc3d4c0120b13b34))
+- *(deps)* Bump astral-sh/setup-uv from 10.3.3 to 10.4.0 ([59000a1](https://github.com/geozeke/glinkfix/commit/59000a1e2928201e345335f58e4402cf332a81a9))
+- *(deps-dev)* Bump pyrefly (#139) ([3c5d3c9](https://github.com/geozeke/glinkfix/commit/3c5d3c94afe19917111ac9c6595f4cafd62806b0))
+
 ## [2.2.7] - 2026-11-13
 
 [Compare with 2.2.6](https://github.com/geozeke/glinkfix/compare/v2.2.6...v2.2.7)
