@@ -291,9 +291,9 @@ wheels = [
 
 [[package]]
 name = "types-pyperclip"
-version = "1.11.0.20261216"
+version = "1.11.0.20261227"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b9/f5/e94717e7df2bfc4e23788c7e41adf1ddd53cbe234e51df37b7a5d17b0261/types_pyperclip-1.11.0.20261216.tar.gz", hash = "sha256:cb57c03163774b2711c33c072e92fd6f6c501046a6e35368f5437a73d244fde3", size = 7496, upload-time = "2026-12-16T12:57:28.483Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/59/10/8bb4a7210cea33b8bdaa7639bc819c89aa8023de53963ffecc4edac0731b/types_pyperclip-1.11.0.20261227.tar.gz", hash = "sha256:15fa299886c0d4e835b4179a8829c978e6dab984510342b44321b72b8192e5c4", size = 7588, upload-time = "2026-12-27T07:55:39.576Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8c/90/8a81e129c20a451642c69f63edd8da38f84d2aa1cd7f2da48852a8a8fa2f/types_pyperclip-1.11.0.20261216-py3-none-any.whl", hash = "sha256:335594227df5905199b754a7560505ff9ff0dedc08fa4bfc16a0333a989f6a30", size = 7681, upload-time = "2026-12-16T12:57:27.814Z" },
+    { url = "https://files.pythonhosted.org/packages/15/6b/5a0f487a4a7c339b32519c68f06a45d8e81b84d03462612e8a911a067fb0/types_pyperclip-1.11.0.20261227-py3-none-any.whl", hash = "sha256:fbd648105c590aa974417b853d3823ec5d0d034f65ca5dc032b2f7300db3ade3", size = 7685, upload-time = "2026-12-27T07:55:38.868Z" },
 ]
